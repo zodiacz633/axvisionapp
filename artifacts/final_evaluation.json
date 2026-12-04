@@ -1,0 +1,127 @@
+{
+  "evaluation": "final_held_out_test",
+  "threshold": 0.5106780780136739,
+  "test_samples": 64,
+  "class_support": {
+    "normal": 56,
+    "defect": 8
+  },
+  "accuracy": 0.75,
+  "defect_precision": 0.25,
+  "defect_recall": 0.5,
+  "confusion_matrix_labels": [
+    "normal",
+    "defect"
+  ],
+  "confusion_matrix": [
+    [
+      44,
+      12
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "misclassified_count": 16,
+  "misclassified_examples": [
+    {
+      "image_path": "data/KolektorSDD/kos05/Part1.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.6130075740825243
+    },
+    {
+      "image_path": "data/KolektorSDD/kos05/Part2.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.6051112419706591
+    },
+    {
+      "image_path": "data/KolektorSDD/kos05/Part6.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.9390073017090792
+    },
+    {
+      "image_path": "data/KolektorSDD/kos05/Part7.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.9981224311431207
+    },
+    {
+      "image_path": "data/KolektorSDD/kos10/Part5.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.9895277067460742
+    },
+    {
+      "image_path": "data/KolektorSDD/kos12/Part1.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.7254377674569844
+    },
+    {
+      "image_path": "data/KolektorSDD/kos12/Part5.jpg",
+      "true_label": "defect",
+      "predicted_label": "normal",
+      "decision_score": 0.010894346009972314
+    },
+    {
+      "image_path": "data/KolektorSDD/kos20/Part1.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.9973101947939291
+    },
+    {
+      "image_path": "data/KolektorSDD/kos20/Part2.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.5569455699118294
+    },
+    {
+      "image_path": "data/KolektorSDD/kos20/Part4.jpg",
+      "true_label": "defect",
+      "predicted_label": "normal",
+      "decision_score": 0.12295658125544773
+    },
+    {
+      "image_path": "data/KolektorSDD/kos24/Part1.jpg",
+      "true_label": "defect",
+      "predicted_label": "normal",
+      "decision_score": 0.09615900722384053
+    },
+    {
+      "image_path": "data/KolektorSDD/kos24/Part6.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.9891534941480242
+    },
+    {
+      "image_path": "data/KolektorSDD/kos46/Part2.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.6458477516941523
+    },
+    {
+      "image_path": "data/KolektorSDD/kos46/Part3.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.9750646547980952
+    },
+    {
+      "image_path": "data/KolektorSDD/kos46/Part6.jpg",
+      "true_label": "normal",
+      "predicted_label": "defect",
+      "decision_score": 0.9968922658018914
+    },
+    {
+      "image_path": "data/KolektorSDD/kos46/Part7.jpg",
+      "true_label": "defect",
+      "predicted_label": "normal",
+      "decision_score": 0.13441911890083927
+    }
+  ],
+  "split_seed": 42,
+  "model_sha256": "101d488da1807df2546ba6af05ce815921e108aace6d5fbee841fd9878b77553"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "sample_id": "sample-01",
+    "image_path": "test_samples/sample-01.jpg",
+    "label": 0,
+    "display_name": "Part0.jpg"
+  },
+  {
+    "sample_id": "sample-02",
+    "image_path": "test_samples/sample-02.jpg",
+    "label": 1,
+    "display_name": "Part5.jpg"
+  },
+  {
+    "sample_id": "sample-03",
+    "image_path": "test_samples/sample-03.jpg",
+    "label": 0,
+    "display_name": "Part1.jpg"
+  },
+  {
+    "sample_id": "sample-04",
+    "image_path": "test_samples/sample-04.jpg",
+    "label": 1,
+    "display_name": "Part3.jpg"
+  },
+  {
+    "sample_id": "sample-05",
+    "image_path": "test_samples/sample-05.jpg",
+    "label": 0,
+    "display_name": "Part2.jpg"
+  },
+  {
+    "sample_id": "sample-06",
+    "image_path": "test_samples/sample-06.jpg",
+    "label": 1,
+    "display_name": "Part5.jpg"
+  },
+  {
+    "sample_id": "sample-07",
+    "image_path": "test_samples/sample-07.jpg",
+    "label": 0,
+    "display_name": "Part3.jpg"
+  },
+  {
+    "sample_id": "sample-08",
+    "image_path": "test_samples/sample-08.jpg",
+    "label": 1,
+    "display_name": "Part4.jpg"
+  }
+]

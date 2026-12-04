@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>금속 표면 검사 교육 앱</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="금속 표면 검사 교육 앱 홈">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Surface Lab <small>INSPECTION EDUCATION</small></span>
+      </a>
+      <span class="local-badge">로컬 앱</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">METAL SURFACE · EDUCATIONAL MODEL</p>
+        <h1>사진으로 표면을<br class="mobile-break"> 검사해 보세요.</h1>
+        <p class="intro-copy">학습한 Logistic Regression 모델의 결과를 확인하고 검토용 보고 초안을 작성합니다.</p>
+        <div class="notice" role="note">
+          <strong>교육 목적 전용</strong>
+          <span>금속 표면 데이터용 교육 모델이며 임의 제품의 품질을 보증하지 않습니다. 생산·안전·출하 판정에 사용하지 마세요.</span>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="card inspection-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / INSPECT</p>
+              <h2>사진 검사</h2>
+            </div>
+            <span class="status-dot" id="modelStatus">모델 확인 중</span>
+          </div>
+
+          <label class="field-label" for="imageFile">사진 업로드</label>
+          <input id="imageFile" class="file-input" type="file" accept="image/jpeg,image/png,image/webp">
+          <p class="hint">JPEG, PNG 또는 WebP · 최대 10 MB</p>
+
+          <label class="field-label" for="testSample">고정 시험 샘플</label>
+          <select id="testSample">
+            <option value="">샘플을 선택하세요</option>
+          </select>
+          <p class="hint">미리 정한 시험 목록입니다. 모델이 맞힌 사례만 골라 넣지 않았습니다.</p>
+
+          <div class="camera-controls">
+            <button class="button button-secondary" id="openCamera" type="button">카메라 열기</button>
+            <button class="button button-secondary" id="capturePhoto" type="button" disabled>촬영</button>
+            <button class="button button-quiet" id="closeCamera" type="button" disabled>닫기</button>
+          </div>
+          <p class="hint">카메라는 HTTPS 또는 localhost에서 권한이 필요합니다. 촬영·닫기·화면 이탈 시 카메라를 해제합니다.</p>
+
+          <div class="preview-frame">
+            <img id="imagePreview" alt="검사할 원본 사진 미리보기" hidden>
+            <video id="cameraVideo" autoplay playsinline muted hidden></video>
+            <canvas id="captureCanvas" hidden></canvas>
+            <p id="previewPlaceholder">원본 사진이 여기에 표시됩니다.</p>
+          </div>
+          <div class="preview-caption"><span>원본 사진</span><span id="fileName">선택된 사진 없음</span></div>
+
+          <button class="button button-primary full-width" id="inspectButton" type="button">모델로 검사</button>
+          <p class="status-message" id="inspectionMessage" role="status" aria-live="polite"></p>
+
+          <section class="result-panel" id="resultPanel" aria-live="polite" hidden>
+            <div class="result-heading">
+              <span class="eyebrow">MODEL OUTPUT</span>
+              <span class="result-pill" id="outcome"></span>
+            </div>
+            <dl class="result-values">
+              <div><dt>불량 판정 점수</dt><dd id="decisionScore"></dd></div>
+              <div><dt>판정 임계값</dt><dd id="decisionThreshold"></dd></div>
+            </dl>
+            <p class="score-caveat">모델 점수이며 보정된 실제 불량 확률이 아닙니다.</p>
+            <p id="groundTruth" class="ground-truth" hidden></p>
+          </section>
+        </article>
+
+        <article class="card report-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / REVIEW</p>
+              <h2>보고 초안</h2>
+            </div>
+            <span class="step-number">사람이 최종 검토</span>
+          </div>
+          <p class="card-copy">검사 결과와 제품명·메모로 초안을 만듭니다. 다운로드 전에 내용을 확인하고 직접 수정하세요.</p>
+
+          <label class="field-label" for="productName">제품명 <span>선택</span></label>
+          <input id="productName" type="text" maxlength="120" placeholder="예: 표면 샘플 A">
+
+          <label class="field-label" for="memo">메모 <span>선택</span></label>
+          <textarea id="memo" rows="3" maxlength="1500" placeholder="관찰 내용이나 참고 사항"></textarea>
+
+          <details class="privacy-box">
+            <summary>Gemini 전송 전에 확인하세요</summary>
+            <p>제조기업의 검사 결과, 제품명, 메모는 기밀 또는 고객 정보일 수 있습니다. 회사 정책과 승인을 먼저 확인하세요. Google Gemini 무료 티어 입력은 Google 제품 개선에 사용될 수 있습니다.</p>
+            <p>Gemini에는 검사 결과·점수·제품명·메모만 전송합니다. 사진, 마스크, 파일명, 로컬 경로는 보내지 않습니다. 외부 전송을 승인받지 않았다면 키를 입력하지 말고 연습 초안을 이용하세요.</p>
+          </details>
+
+          <label class="field-label" for="apiKey">Gemini API 키 <span>선택 · 요청 후 입력란을 비웁니다</span></label>
+          <div class="key-row">
+            <input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="512" placeholder="키를 붙여넣기">
+            <button class="button button-quiet" id="clearKey" type="button">지우기</button>
+          </div>
+          <label class="check-row">
+            <input id="companyApproved" type="checkbox">
+            <span>회사 정책 및 권한을 확인했고, 이 입력을 Gemini로 보내도 됩니다.</span>
+          </label>
+          <label class="check-row">
+            <input id="dataPolicyAcknowledged" type="checkbox">
+            <span>무료 티어의 입력 데이터 정책과 쿼터 변동 가능성을 확인했습니다.</span>
+          </label>
+
+          <button class="button button-primary full-width" id="draftButton" type="button" disabled>연습 초안 만들기</button>
+          <p class="status-message" id="draftMessage" role="status" aria-live="polite"></p>
+          <label class="field-label" for="reviewedText">초안 수정·검토 <span>필수</span></label>
+          <textarea id="reviewedText" rows="9" maxlength="10000" placeholder="검사 결과 후 초안이 표시됩니다. 내용을 직접 검토하고 수정하세요."></textarea>
+          <label class="check-row review-confirmation">
+            <input id="reviewAcknowledged" type="checkbox">
+            <span>초안을 직접 검토·수정했으며 Word로 내려받을 내용을 확인했습니다.</span>
+          </label>
+          <div class="review-actions">
+            <span id="draftSource" class="source-label">초안 없음</span>
+            <button class="button button-secondary" id="downloadReport" type="button" disabled>Word 다운로드</button>
+          </div>
+          <p class="hint">Word 문서에는 결과, 제품명·메모, 그리고 검토 후 확정한 텍스트가 포함됩니다. API 키는 포함하지 않습니다.</p>
+        </article>
+      </section>
+
+      <footer>
+        <span>Surface Lab · 교육용 도구</span>
+        <span>판정은 참고용이며 현장 품질 보증을 대신하지 않습니다.</span>
+      </footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

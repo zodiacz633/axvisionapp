@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "model": "LogisticRegression",
+  "class_weight": "balanced",
+  "scaler_fit_split": "train",
+  "train_samples": 279,
+  "validation_samples": 56,
+  "train_class_support": {
+    "normal": 242,
+    "defect": 37
+  },
+  "validation_class_support": {
+    "normal": 49,
+    "defect": 7
+  },
+  "preprocessing_sha256": "763173318c62efd027f58439b25afe224a2ec52dd66460adaf5c1538bea4a67c",
+  "config_sha256": "e21ce02cd11ac5a4da2949ffa042bdc4996cb66a66809d80be16319a95388578",
+  "python_version": "3.13.16",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "Pillow": "12.3.0",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.9.1"
+  }
+}

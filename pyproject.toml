@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "vision_inspector.api:app"
